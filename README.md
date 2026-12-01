@@ -4,6 +4,8 @@
 
 This computational physics project implements Metropolis updates on a periodic cubic lattice and investigates how gauge-invariant Wilson loops distinguish confined and deconfined regimes.
 
+[![Build and numerical checks](https://github.com/Lukazzz-RZ/Z2-Ising-gauge-monte-carlo/actions/workflows/build.yml/badge.svg)](https://github.com/Lukazzz-RZ/Z2-Ising-gauge-monte-carlo/actions/workflows/build.yml) [![Analysis checks](https://github.com/Lukazzz-RZ/Z2-Ising-gauge-monte-carlo/actions/workflows/analysis.yml/badge.svg)](https://github.com/Lukazzz-RZ/Z2-Ising-gauge-monte-carlo/actions/workflows/analysis.yml)
+
 ## Scientific results
 
 | Confined regime (β = 0.72) | Deconfined regime (β = 0.80) |
@@ -46,16 +48,17 @@ On Linux, run `./build/ising_gauge --quick`; on Windows with a Visual Studio gen
 
 The invariant test checks ordered-lattice energy, periodic Wilson loops, local versus total energy changes and energy conservation under overrelaxation. CI is configured for Linux and Windows; passing these checks does not validate historical statistical estimates.
 
-The standalone Python analysis scripts can be used as starting points for analysing compatible data:
+### Automated post-processing
 
 ```bash
-python -m pip install numpy matplotlib scipy
-python analysis/check_area_law.py path/to/wilson_loop_data.txt
-python analysis/check_perimeter_law.py path/to/wilson_loop_data.txt
-python analysis/check_thermalization.py path/to/thermalization_data.txt
+python -m pip install -r analysis/requirements.txt
+python analysis/fit_wilson.py path/to/wilson_loop_data.txt --output fits
+python analysis/plot_thermalization.py path/to/thermalization_data.txt --output thermalization.png
 ```
 
-Inspect the expected data format in each script. Raw data behind the historical figures and an end-to-end reproduction pipeline are not currently bundled.
+The fit compares both laws on the same loop sizes, uses the input uncertainties as diagonal weights and writes a JSON report plus a plot. Use `--min-size` and `--max-size` to define a fit window. Zero-error rows are excluded and reported. The fit does not assume the observations are positive, and the plot uses a linear axis. The legacy scripts remain available.
+
+Input errors from the present C driver are naive rather than configuration-blocked; the fitted uncertainties and chi-square are illustrative until correlated uncertainties are supplied. Raw historical data are not bundled.
 
 ## Validation priorities
 
