@@ -4,10 +4,16 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
-#include <direct.h> 
+#ifdef _WIN32
+#include <direct.h>
+#define MAKE_DIR(path) _mkdir(path)
+#else
+#include <sys/stat.h>
+#define MAKE_DIR(path) mkdir(path, 0777)
+#endif 
 #include <time.h>
 
-#define NormRANu (2.3283063671E-10F)
+#define NormRANu ((1.0 / 4294967296.0))
 #define L 24
 #define N_BLOCKS 100
 
@@ -18,9 +24,9 @@ typedef struct {
 } Nodo;
 
 /// Paris y Rapuano
-unsigned int irr[256];
-unsigned int ir1;
-unsigned char ind_ran, ig1, ig2, ig3;
+extern unsigned int irr[256];
+extern unsigned int ir1;
+extern unsigned char ind_ran, ig1, ig2, ig3;
 
 
 /// Variables globales del modelo
@@ -28,7 +34,7 @@ extern double beta;                     // Inversa de la temperatura
 extern int MC_STEPS;                    // Número de pasos de Monte Carlo
 extern int MAX_TERM_ATTP; 			    // Número máximo de intentos de termalización
 extern Nodo Matriz[L][L][L];            // Matriz que contiene los nodos del sistema
-extern long double probs[5];            // Array para almacenar los valores precalculados de exp(-beta*dE)
+extern double probs[5];            // Array para almacenar los valores precalculados de exp(-beta*dE)
 extern int off_p[L];                    // Array para almacenar los offsets periódicos positivos
 extern int off_n[L];                    // Array para almacenar los offsets periódicos negativos
 
@@ -50,3 +56,5 @@ void overrelax();
 
 long int H(void);
 int Loops(int n, int x, int y, int z, int d);
+void LoopsHastaNmax(int nMin, int nMax, int* ELoops, int x, int y, int z, int d);
+int calc_deltaE(int x, int y, int z, int d);

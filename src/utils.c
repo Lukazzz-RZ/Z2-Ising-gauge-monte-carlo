@@ -1,5 +1,9 @@
 #include "../include/ising_gauge.h"
 
+unsigned int irr[256];
+unsigned int ir1;
+unsigned char ind_ran, ig1, ig2, ig3;
+
 // FUNCIONES MATEMTICAS AUXILIARES
 double N_Rand(void){
 
@@ -19,7 +23,8 @@ double N_Rand(void){
 
 void Ini_N_Rand(int Seed){
 
-    int INI,FACTOR,SUM,i;
+    unsigned int INI, FACTOR, SUM;
+    int i;
 
     INI = Seed;
     FACTOR = 67397;
@@ -38,7 +43,7 @@ void Ini_N_Rand(int Seed){
 void Mat_bin(int n) {
 
     char nombre[35];
-    snprintf(nombre, sizeof(nombre), "Results\\MatC\\conf%010d.bin", n);
+    snprintf(nombre, sizeof(nombre), "Results/MatC/conf%010d.bin", n);
     FILE* f;
     f = fopen(nombre, "wb");
     if (f == NULL) {

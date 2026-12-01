@@ -7,7 +7,7 @@
 Nodo Matriz[L][L][L];
 double beta = 0.8;        // Inversa de la temperatura
 int MAX_TERM_ATTP = 100000;  // Nmero mximo de intentos de termalizacin
-long double probs[5];      // Array para almacenar los valores precalculados de exp(-beta*dE)
+double probs[5];      // Array para almacenar los valores precalculados de exp(-beta*dE)
 int off_p[L];              // Array para almacenar los offsets peridicos positivos
 int off_n[L];              // Array para almacenar los offsets peridicos negativos
 
