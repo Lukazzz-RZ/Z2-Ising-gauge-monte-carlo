@@ -1,0 +1,33 @@
+name: Finite-volume critical region pilot
+on:
+  push:
+    paths:
+      - "src/**"
+      - "include/**"
+      - "examples/critical_scan.c"
+      - "analysis/critical_scan.py"
+      - "CMakeLists.txt"
+      - ".github/workflows/critical.yml"
+  pull_request:
+  workflow_dispatch:
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        extent: [6, 8, 12]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r analysis/requirements.txt
+      - run: cmake -S . -B build -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release -DGAUGE_LATTICE_SIZE=${{ matrix.extent }}
+      - run: cmake --build build --target critical_scan --parallel
+      - run: python analysis/critical_scan.py build/critical_scan --output scan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: critical-pilot-L${{ matrix.extent }}
+          path: scan/

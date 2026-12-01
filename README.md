@@ -69,6 +69,18 @@ python analysis/fit_wilson.py blocked/wilson_blocked.txt --covariance blocked/co
 
 The first command saves blocked means, standard errors, full cross-loop covariance and a blocking diagnostic. Choose the block size from error stabilization and retain enough blocks. The second command optionally performs generalized least squares with the full covariance. Covariance validation ensures that the selected matrix matches the input and is positive definite and sufficiently well conditioned. The `LoopsRed*.txt` output also provides spatial-sampling errors for comparison.
 
+## Critical-region finite-volume pilot
+
+A separate executable scans the mean plaquette and specific heat per lattice site for several couplings near the reference infinite-volume critical coupling beta_c ≈ 0.7614133 (from the 3D Ising duality; see Bonati et al., *Multicritical point of the three-dimensional Z2 gauge Higgs model*, 2022). The default production simulation is unchanged.
+
+```bash
+cmake -S . -B build8 -DGAUGE_LATTICE_SIZE=8 -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build build8 --target critical_scan --parallel
+python analysis/critical_scan.py build8/critical_scan --output scan8
+```
+
+The [workflow](.github/workflows/critical.yml) runs L = 6, 8, 12 with hot and cold starts, retaining the raw plaquette series, blocked standard errors and fluctuation estimates. A sweep is 3L³ randomly chosen link proposals. The short burn-in and eight blocks per chain are pilot settings only: disagreement between starts, autocorrelation and finite-volume shifts must be studied with longer runs before estimating a critical exponent or coupling. Specific heat is a point estimate without a confidence interval.
+
 ## Statistical methodology
 
 Production inference uses equilibrated configurations and a stable block-size range. Averaging Wilson loops within each configuration accounts for shared spatial samples; contiguous blocks estimate temporal and cross-observable correlations. The technical notes preserve the historical numerical study.

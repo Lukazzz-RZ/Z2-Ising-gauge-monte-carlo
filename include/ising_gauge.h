@@ -14,7 +14,9 @@
 #include <time.h>
 
 #define NormRANu ((1.0 / 4294967296.0))
+#ifndef L
 #define L 24
+#endif
 #define N_BLOCKS 100
 
 typedef struct {
