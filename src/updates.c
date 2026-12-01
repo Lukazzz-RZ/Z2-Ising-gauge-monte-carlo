@@ -1,9 +1,9 @@
-﻿#include "../include/ising_gauge.h"
+#include "../include/ising_gauge.h"
 
 // FUNCIONES RELACIONADAS CON LA ACTUALIZACIÓN DEL SISTEMA (MONTE CARLO)
 
 // Cambia el signo del link en la dirección dada
-inline void flip_link(int x, int y, int z, int dir) { // inline para optimizar
+static inline void flip_link(int x, int y, int z, int dir) { // inline para optimizar
     if (dir == 0) Matriz[x][y][z].x *= -1;
     if (dir == 1) Matriz[x][y][z].y *= -1;
     if (dir == 2) Matriz[x][y][z].z *= -1;
@@ -77,9 +77,9 @@ int metropolis_con_seleccion(int n_x, int n_y, int n_z, int n_dir) {
 // Termaliza el sistema bajo un criterio de variación dado
 void termalize(double cond, int term_steps, int saveMat) {
 
-    _mkdir("Results");
-    _mkdir("Results/Comprobaciones");
-    _mkdir("Results/MatC");
+    MAKE_DIR("Results");
+    MAKE_DIR("Results/Comprobaciones");
+    MAKE_DIR("Results/MatC");
 
     // ABRIR FICHERO
     char filename_term[256];

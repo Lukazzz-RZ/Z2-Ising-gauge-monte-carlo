@@ -34,7 +34,17 @@ For derivations, additional figures and the original numerical methodology, see 
 | [analysis/](analysis/) | Python plotting and fitting scripts |
 | [figures/](figures/) | Historical numerical results |
 
-The current C snapshot uses Windows-specific directory calls and contains unresolved type/declaration issues; a verified build and a short reproducible simulation are not yet provided. The default configuration in the source uses L = 24, β = 0.80, and a substantial measurement workload. The executable also refers to legacy Python script paths.
+### Build and check
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+On Linux, run `./build/ising_gauge --quick`; on Windows with a Visual Studio generator use `build\Release\ising_gauge.exe --quick`. The quick run has a fixed seed and reduced workload; it is a software check, not an equilibrated physics experiment. Run without `--quick` for the original substantial workload. The standalone analysis scripts are now invoked manually rather than by legacy paths.
+
+The invariant test checks ordered-lattice energy, periodic Wilson loops, local versus total energy changes and energy conservation under overrelaxation. CI is configured for Linux and Windows; passing these checks does not validate historical statistical estimates.
 
 The standalone Python analysis scripts can be used as starting points for analysing compatible data:
 
@@ -49,6 +59,6 @@ Inspect the expected data format in each script. Raw data behind the historical 
 
 ## Validation priorities
 
-Before using this snapshot for new quantitative results, verify the acceptance-probability types, Wilson-loop buffer types and declarations; compare local energy changes with direct energy differences; and validate statistical uncertainties using configuration-level blocking. The variance from overlapping spatial loops should not be treated as independent of temporal fluctuations without justification.
+Before using this snapshot for new quantitative results, validate statistical uncertainties using configuration-level blocking. The current output's naive standard errors are not autocorrelation-corrected. The variance from overlapping spatial loops should not be treated as independent of temporal fluctuations without justification.
 
 [Technical notes](docs/technical_notes.md) · [Source code](src/)

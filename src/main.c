@@ -1,16 +1,18 @@
-﻿#include "../include/ising_gauge.h"
+#include "../include/ising_gauge.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
-int main() {
+int main(int argc, char **argv) {
+    const int quick = argc == 2 && strcmp(argv[1], "--quick") == 0;
+    if (argc > 1 && !quick) { fprintf(stderr, "Usage: %s [--quick]\n", argv[0]); return EXIT_FAILURE; }
 
     ////// INICIALIZACIÓN //////
-    Ini_N_Rand(time(NULL));
+    Ini_N_Rand(quick ? 12345 : (int)time(NULL));
     precalc_exp(probs);
     printf("PROBABILIDADES DE ACEPTACION A á = %f:\n\n", beta);
     for (int i = 0; i < 5; i++) {
-        printf("prob de dE = %d: %f\n", (-4 + 4 * (i - 1)), min(1,probs[i]));
+        printf("prob de dE = %d: %f\n", (-4 + 4 * (i - 1)), fmin(1.0,probs[i]));
     }
     precalc_offset(off_p, off_n);
     ini_Matriz_rand();
@@ -19,22 +21,26 @@ int main() {
     int loop_min = 1;
     int loop_max = 10;
     int n_loop_sizes = loop_max - loop_min + 1;
-    long int* loop_values = malloc(sizeof(int) * n_loop_sizes);
-    long double* global_sum = calloc(n_loop_sizes, sizeof(double));
-    long int* loop_values_square = malloc(sizeof(int) * n_loop_sizes);
-    long double* global_sum_square = calloc(n_loop_sizes, sizeof(double));
+    int* loop_values = malloc(sizeof(int) * n_loop_sizes);
+    long double* global_sum = calloc(n_loop_sizes, sizeof(long double));
+    int* loop_values_square = malloc(sizeof(int) * n_loop_sizes);
+    long double* global_sum_square = calloc(n_loop_sizes, sizeof(long double));
 
-    int n_configs = 1000;
-    int total_links = L * L * L * 3;
-    int steps_per_config = 200000;
+    int n_configs = quick ? 2 : 1000;
+    int steps_per_config = quick ? 100 : 200000;
 
     double termo_eps = 1e-24;
     int termo_bloque = 2500;                 
     
 
+    if (!loop_values || !loop_values_square || !global_sum || !global_sum_square) {
+        free(loop_values); free(loop_values_square); free(global_sum); free(global_sum_square);
+        return EXIT_FAILURE;
+    }
+
     ////// ARCHIVOS DE SALIDA //////
-    _mkdir("Results");
-    _mkdir("Results/Comprobaciones");
+    MAKE_DIR("Results");
+    MAKE_DIR("Results/Comprobaciones");
 
     char filename[256];
     char filename2[256];
@@ -57,7 +63,11 @@ int main() {
 
     ////// TERMALIZACIÓN //////
     printf("\nCOMENZANDO TERMALIZADO: \n\n");
-    termalize(termo_eps, termo_bloque, 1);
+    if (quick) {
+        for (int step = 0; step < 1000; ++step) metropolis();
+    } else {
+        termalize(termo_eps, termo_bloque, 1);
+    }
     overrelax();
     int E0 = H();
     printf("\nCOMENZANDO ADQUISICION: \n\n");
@@ -131,36 +141,11 @@ int main() {
     fclose(fout2);
     free(loop_values);
     free(global_sum);
+    free(loop_values_square);
+    free(global_sum_square);
 
     printf("\nSimulacion completada.\n");
     printf("Resultados guardados en:\n  %s\n  %s\n", filename, filename2);
 
-    ///// EJECUCIÓN DE SCRIPTS PYTHON /////
-    char comando1[256];
-    char comando2[256];
-
-    // Pasar archivo de energía a Check_termalizado.py
-    snprintf(comando1, sizeof(comando1),
-        "python3 Results/Check_termalizado.py \"%s\"", filename3);
-
-    if (beta <= 0.7613) {
-        snprintf(comando2, sizeof(comando2),
-            "python3 Results/Check_arealaw.py \"%s\"", filename);
-    }
-    else {
-        snprintf(comando2, sizeof(comando2),
-            "python3 Results/Check_perilaw.py \"%s\"", filename);
-    }
-    printf("\nEjecutando analisis:\n  %s\n  %s\n", comando1, comando2);
-
-    int status1 = system(comando1);
-    int status2 = system(comando2);
-
-    if (status1 != 0)
-        fprintf(stderr, "[!] El script Check_termalizado.py devolvio un error.\n");
-    if (status2 != 0)
-        fprintf(stderr, "[!] El script Check_arealaw.py devolvio un error.\n");
-
-    printf("\nAnalisis completado.\n");
-    return 0;
+    return EXIT_SUCCESS;
 }
