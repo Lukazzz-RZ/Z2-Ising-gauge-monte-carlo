@@ -465,25 +465,14 @@ This shows how analytical insight into local link distributions can be used to i
 
 ## How to Run
 
-Compile the C code:
-
 ```bash
-make
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+./build/ising_gauge --quick
 ```
 
-Run the simulation:
-
-```bash
-./ising_gauge
-```
-
-Clean compiled files:
-
-```bash
-make clean
-```
-
----
+See the [main README](../README.md) for the production run, Windows executable path and configuration-level covariance analysis.
 
 ## Python Analysis Scripts
 
@@ -574,9 +563,9 @@ This project covers:
 
 This repository is intended as a computational physics project.
 
-The goal is not to build a general-purpose lattice gauge theory engine, but to implement and analyze a focused Monte Carlo simulation of the 3D Z2 Ising gauge model.
+The project implements and analyzes a focused Monte Carlo simulation of the 3D Z2 Ising gauge model.
 
-The report is not included in the repository, but the README summarizes the main physical ideas, numerical methods, and results.
+These notes summarize the physical ideas, numerical methods and results of the original report.
 
 ---
 
