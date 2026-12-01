@@ -62,10 +62,10 @@ The simulation also writes `WilsonConfigs*.txt`, one row per measured configurat
 
 ```bash
 python analysis/block_wilson.py path/to/WilsonConfigs.txt --block-size 16 --output blocked
-python analysis/fit_wilson.py blocked/wilson_blocked.txt --output fits
+python analysis/fit_wilson.py blocked/wilson_blocked.txt --covariance blocked/covariance.npz --output fits
 ```
 
-The first command saves blocked means, standard errors, full cross-loop covariance and a blocking diagnostic. Choose the block size from error stabilization and retain enough blocks. The second command currently uses only diagonal errors; full correlated fitting requires a well-conditioned covariance estimate. The legacy `LoopsRed*.txt` errors remain naive and are retained for comparison. Raw historical data are not bundled.
+The first command saves blocked means, standard errors, full cross-loop covariance and a blocking diagnostic. Choose the block size from error stabilization and retain enough blocks. The second command optionally performs generalized least squares with the full covariance. It rejects mismatched, non-positive-definite or ill-conditioned covariance estimates instead of silently regularizing them. Use a smaller fit window or more independent configurations if necessary. The legacy `LoopsRed*.txt` errors remain naive and are retained for comparison. Raw historical data are not bundled.
 
 ## Validation priorities
 
