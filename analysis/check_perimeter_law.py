@@ -5,13 +5,13 @@ import sys
 from scipy.optimize import curve_fit
 
 # --------------------------
-# Definir función del ajuste exponencial
+# Define exponential fit function
 # --------------------------
 def exp_func(x, A, B):
     return A * np.exp(-B * x)
 
 # --------------------------
-# Lectura de archivo
+# Read input file
 # --------------------------
 if len(sys.argv) > 1:
     input_file = sys.argv[1]
@@ -45,13 +45,13 @@ if not n_vals:
     raise ValueError("No se han leído datos del fichero.")
 
 # --------------------------
-# Transformar eje X (ley de área → n)
+# Prepare the loop-size axis
 # --------------------------
 x_vals = 4*np.array(n_vals) 
 y_vals = np.array(wloop_vals)
 
 # --------------------------
-# Ajuste exponencial: W(n) = A * exp(-B * 4n)
+# Exponential fit: W(n) = A * exp(-B * 4n)
 # --------------------------
 A0 = y_vals[0] if len(y_vals) > 0 else 1.0
 B0 = 0.1
@@ -68,13 +68,13 @@ print(f"A = {A_fit:.4e} ± {perr[0]:.4e}")
 print(f"B = {B_fit:.4e} ± {perr[1]:.4e}")
 
 # --------------------------
-# Curva ajustada
+# Fitted curve
 # --------------------------
 x_fit = np.linspace(min(x_vals), max(x_vals), 200)
 y_fit = exp_func(x_fit, *popt)
 
 # --------------------------
-# Graficar
+# Plot
 # --------------------------
 plt.figure(figsize=(7, 5))
 plt.plot(x_vals, y_vals, 'o', label='Data', markersize=8)

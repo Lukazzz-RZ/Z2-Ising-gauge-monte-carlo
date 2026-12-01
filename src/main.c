@@ -7,10 +7,10 @@ int main(int argc, char **argv) {
     const int quick = argc == 2 && strcmp(argv[1], "--quick") == 0;
     if (argc > 1 && !quick) { fprintf(stderr, "Usage: %s [--quick]\n", argv[0]); return EXIT_FAILURE; }
 
-    ////// INICIALIZACIÓN //////
+    ////// INITIALIZATION //////
     Ini_N_Rand(quick ? 12345 : (int)time(NULL));
     precalc_exp(probs);
-    printf("PROBABILIDADES DE ACEPTACION A á = %f:\n\n", beta);
+    printf("ACCEPTANCE PROBABILITIES AT beta = %f:\n\n", beta);
     for (int i = 0; i < 5; i++) {
         printf("prob de dE = %d: %f\n", (-4 + 4 * (i - 1)), fmin(1.0,probs[i]));
     }
@@ -38,7 +38,7 @@ int main(int argc, char **argv) {
         return EXIT_FAILURE;
     }
 
-    ////// ARCHIVOS DE SALIDA //////
+    ////// OUTPUT FILES //////
     MAKE_DIR("Results");
     MAKE_DIR("Results/Comprobaciones");
 
@@ -57,21 +57,21 @@ int main(int argc, char **argv) {
         if (fout2) fclose(fout2);
         if (config_out) fclose(config_out);
         free(loop_values); free(loop_values_square); free(global_sum); free(global_sum_square);
-        fprintf(stderr, "Error al abrir archivos de salida.\n");
+        fprintf(stderr, "Could not open output files.\n");
         return EXIT_FAILURE;
     }
 
-    fprintf(fout, "# Loops de Wilson promedio\n# L = %d, beta = %.3f, n_configs = %d\n# loop_size\t<W(loop)>\tnaive_spatial_SE\n",
+    fprintf(fout, "# Mean Wilson loops\n# L = %d, beta = %.3f, n_configs = %d\n# loop_size\t<W(loop)>\tnaive_spatial_SE\n",
         L, beta, n_configs);
-    fprintf(fout2, "# Energia de configuraciones medidas\n# L = %d, beta = %.3f, n_configs = %d\n# E\t<E>\n",
+    fprintf(fout2, "# Energy of measured configurations\n# L = %d, beta = %.3f, n_configs = %d\n# E\t<E>\n",
         L, beta, n_configs);
 
     fprintf(config_out, "# One row per measured configuration; spatially averaged Wilson loops\n# L = %d, beta = %.15g\n# columns: config", L, beta);
     for (int i=loop_min; i<=loop_max; ++i) fprintf(config_out, " W%d", i);
     fputc('\n', config_out);
 
-    ////// TERMALIZACIÓN //////
-    printf("\nCOMENZANDO TERMALIZADO: \n\n");
+    ////// THERMALIZATION //////
+    printf("\nSTARTING THERMALIZATION: \n\n");
     if (quick) {
         for (int step = 0; step < 1000; ++step) metropolis();
     } else {
@@ -79,8 +79,8 @@ int main(int argc, char **argv) {
     }
     overrelax();
     int E0 = H();
-    printf("\nCOMENZANDO ADQUISICION: \n\n");
-    ////// BUCLE PRINCIPAL //////
+    printf("\nSTARTING MEASUREMENTS: \n\n");
+    ////// MAIN LOOP //////
     int interval = (n_configs >= 20) ? n_configs / 20 : 1;
     int dE = 0;
     long double avg_E = E0;
@@ -92,14 +92,14 @@ int main(int argc, char **argv) {
         if (config % 5 == 0) overrelax();
         for (int step = 0; step < steps_per_config; step++) {
             dE = metropolis();
-            // Seguimiento Energias
+            // Track energy
             E0 += dE;
             avg_E = ((config * steps_per_config + step) * avg_E + E0) /
                 (config * steps_per_config + step + 1);
             fprintf(fout2, "%f\t%.6f\n", (double)E0, (double)avg_E);
         }
 
-        // ALGUNOS LOOPS DE UNA CONFIGURACION (AL AZAR XD)
+        // Sample Wilson loops from one configuration
 		int loops_per_config = L*L;
         long config_sum[10] = {0}; /* loop_max = 10 */
         for (int i = 0; i < loops_per_config; i++) {
@@ -124,7 +124,7 @@ int main(int argc, char **argv) {
             fprintf(config_out, " %.15g", (double)config_sum[i]/loops_per_config);
         fputc('\n', config_out);
 
-		// TODOS LOS LOOPS DE UNA CONFIGURACION
+		// ALL LOOPS IN ONE CONFIGURATION
      /*   for (int x = 0; x < L; x += 1) {
             for (int y = 0; y < L; y += 1) {
                 for (int z = 0; z < L; z += 1) {
@@ -141,7 +141,7 @@ int main(int argc, char **argv) {
         }*/
 
         if ((config % interval) == 0) {
-            printf("Progreso: %d%%\n", (config * 100) / n_configs);
+            printf("Progress: %d%%\n", (config * 100) / n_configs);
         }
     }
 
@@ -161,8 +161,8 @@ int main(int argc, char **argv) {
     free(loop_values_square);
     free(global_sum_square);
 
-    printf("\nSimulacion completada.\n");
-    printf("Resultados guardados en:\n  %s\n  %s\n", filename, filename2);
+    printf("\nSimulation completed.\n");
+    printf("Results saved to:\n  %s\n  %s\n", filename, filename2);
 
     return EXIT_SUCCESS;
 }

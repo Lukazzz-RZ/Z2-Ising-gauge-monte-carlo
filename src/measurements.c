@@ -1,6 +1,6 @@
 #include "../include/ising_gauge.h"
 
-// Calcula productos de links en un loop nxn
+// Compute link products around an n-by-n loop
 int Loops(int n, int x, int y, int z, int d) {
     if (n >= L) return 0; 
 
@@ -8,29 +8,29 @@ int Loops(int n, int x, int y, int z, int d) {
  
     int v[3] = {x ,y ,z};
     int d1, d2;
-    if (d == 1) { d1 = 0; d2 = 1; }      // plano XY
-    else if (d == 2) { d1 = 1; d2 = 2; } // plano YZ
-    else { d1 = 0; d2 = 2; }             // plano ZX
+    if (d == 1) { d1 = 0; d2 = 1; }      // XY plane
+    else if (d == 2) { d1 = 1; d2 = 2; } // YZ plane
+    else { d1 = 0; d2 = 2; }             // ZX plane
 
-    // borde 1: +d1
+    // edge 1: +d1
     for (int i = 0; i < n; i++) {
         loop *= get_link(v[0], v[1], v[2], d1);
         v[d1] = (v[d1] + off_p[v[d1]] + L) % L;
     }
 
-    // borde 2: +d2
+    // edge 2: +d2
     for (int i = 0; i < n; i++) {
         loop *= get_link(v[0], v[1], v[2], d2);
         v[d2] = (v[d2] + off_p[v[d2]] + L) % L;
     }
 
-    // borde 3: -d1
+    // edge 3: -d1
     for (int i = 0; i < n; i++) {
         v[d1] = (v[d1] + off_n[v[d1]] + L) % L;
         loop *= get_link(v[0], v[1], v[2], d1);
     }
 
-    // borde 4: -d2
+    // edge 4: -d2
     for (int i = 0; i < n; i++) {
         v[d2] = (v[d2] + off_n[v[d2]] + L) % L;
         loop *= get_link(v[0], v[1], v[2], d2);
@@ -39,7 +39,7 @@ int Loops(int n, int x, int y, int z, int d) {
     return loop;
 }
 
-// Calcula loops desde nMin hasta nMax
+// Compute loops from nMin through nMax
 void LoopsHastaNmax(int nMin, int nMax, int* ELoops, int x, int y, int z, int d) {
     for (int i = 0; i <= nMax - nMin; i++) {
         int n = nMin + i;
@@ -47,7 +47,7 @@ void LoopsHastaNmax(int nMin, int nMax, int* ELoops, int x, int y, int z, int d)
     }
 }
 
-// Calcula la energa de la red
+// Compute lattice energy
 long int H(void) {
     int H0 = 0;
 

@@ -23,20 +23,20 @@ typedef struct {
     int z;
 } Nodo;
 
-/// Paris y Rapuano
+/// Paris and Rapuano
 extern unsigned int irr[256];
 extern unsigned int ir1;
 extern unsigned char ind_ran, ig1, ig2, ig3;
 
 
-/// Variables globales del modelo
-extern double beta;                     // Inversa de la temperatura
-extern int MC_STEPS;                    // Número de pasos de Monte Carlo
-extern int MAX_TERM_ATTP; 			    // Número máximo de intentos de termalización
-extern Nodo Matriz[L][L][L];            // Matriz que contiene los nodos del sistema
-extern double probs[5];            // Array para almacenar los valores precalculados de exp(-beta*dE)
-extern int off_p[L];                    // Array para almacenar los offsets periódicos positivos
-extern int off_n[L];                    // Array para almacenar los offsets periódicos negativos
+/// Global model variables
+extern double beta;                     // Inverse temperature
+extern int MC_STEPS;                    // Number of Monte Carlo steps
+extern int MAX_TERM_ATTP; 			    // Maximum thermalization attempts
+extern Nodo Matriz[L][L][L];            // Array of lattice sites
+extern double probs[5];            // Precomputed values of exp(-beta*dE)
+extern int off_p[L];                    // Positive periodic offsets
+extern int off_n[L];                    // Negative periodic offsets
 
 
 

@@ -4,7 +4,7 @@ unsigned int irr[256];
 unsigned int ir1;
 unsigned char ind_ran, ig1, ig2, ig3;
 
-// FUNCIONES MATEMTICAS AUXILIARES
+// MATHEMATICAL HELPER FUNCTIONS
 double N_Rand(void){
 
     double r;
@@ -47,7 +47,7 @@ void Mat_bin(int n) {
     FILE* f;
     f = fopen(nombre, "wb");
     if (f == NULL) {
-        printf("Error al abrir el fichero conf%010d.bin\n", n);
+        printf("Could not open file conf%010d.bin\n", n);
         return;
     }
 
@@ -55,7 +55,7 @@ void Mat_bin(int n) {
     fclose(f);
 }
 
-int get_link(int x, int y, int z, int dir) { // inline para optimizar
+int get_link(int x, int y, int z, int dir) { // Inline for efficiency
     if (dir == 0) return Matriz[x][y][z].x;
     if (dir == 1) return Matriz[x][y][z].y;
     return Matriz[x][y][z].z;

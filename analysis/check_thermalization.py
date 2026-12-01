@@ -4,57 +4,57 @@ import sys
 from tkinter import Tk
 from tkinter.filedialog import askopenfilename
 
-# Ocultar ventana principal de Tkinter
+# Hide Tkinter main window
 Tk().withdraw()
 
-# Selección de archivo
+# Select input file
 if len(sys.argv) > 1:
     filename = sys.argv[1]
 else:
     filename = askopenfilename(title="Select simulation results",
                                filetypes=[("Text files", "*.txt"), ("All files", "*.*")])
     if not filename:
-        print("No se seleccionó ningún archivo. Saliendo...")
+        print("No file selected. Exiting...")
         exit()
 
 print(f"Using file: {filename}")
 
-# Cargar datos
+# Load data
 try:
     data = np.loadtxt(filename)
 except Exception as e:
-    print(f"Error al leer el fichero '{filename}': {e}")
+    print(f"Could not read file '{filename}': {e}")
     exit()
 
-# Separar columnas
+# Separate columns
 attempts = data[:, 0] / 1e6  # Dividir entre 1e6 para que se vea en millones
 dE_avg = data[:, 2]
 
-# Filtrar valores válidos
+# Filter valid values
 valid = np.isfinite(dE_avg)
 dE_valid = dE_avg[valid]
 attempts_valid = attempts[valid]
 
-# Tamaños
+# Sizes
 label_size = 24
 tick_size = 24
 title_size = 24
 
-# Crear figura
+# Create figure
 fig, ax = plt.subplots(figsize=(8, 6))
 
-# Graficar ΔE promedio
+# Plot mean ΔE
 ax.plot(attempts_valid, dE_valid, marker='o', linestyle=' ', markersize=3, color='red', linewidth=1.2)
 
-# Ejes grandes
+# Axis labels
 ax.set_xlabel(r"MC steps $ (\cdot 10^6) $", fontsize=label_size)
 ax.set_ylabel("Mean ΔE per block", fontsize=label_size)
 ax.tick_params(axis='both', labelsize=tick_size)
 
-# Título
+# Title
 ax.set_title(r"$\beta = 0.72$, disordered configuration", fontsize=title_size)
 
-# Limites de y
+# Y-axis limits
 ax.set_ylim(dE_valid.min()*1.1, dE_valid.max()*1.1)
 
 # Grid

@@ -5,13 +5,13 @@ import sys
 from scipy.optimize import curve_fit
 
 # --------------------------
-# Definir función del ajuste exponencial
+# Define exponential fit function
 # --------------------------
 def exp_func(x, A, B):
     return A * np.exp(-B * x)
 
 # --------------------------
-# Lectura de archivo
+# Read input file
 # --------------------------
 if len(sys.argv) > 1:
     input_file = sys.argv[1]
@@ -49,20 +49,20 @@ if not n_vals:
     raise ValueError("No se han leído datos del fichero.")
 
 # --------------------------
-# Transformar eje X (ley de área → n^2)
+# Transform x-axis (area law: n^2)
 # --------------------------
 x_vals = np.array(n_vals) ** 2
 y_vals = np.array(wloop_vals)
 y_errs = np.array(wloop_sigma)
 
-# Opcional: ignorar los primeros puntos si son ruidosos
+# Optional: exclude noisy small-loop points
 n_fit = 0
 x_vals = x_vals[n_fit:]
 y_vals = y_vals[n_fit:]
 y_errs = y_errs[n_fit:]
 
 # --------------------------
-# Ajuste exponencial con errores: W(n) = A * exp(-B * n^2)
+# Weighted exponential fit: W(n) = A * exp(-B * n^2)
 # --------------------------
 A0 = y_vals[0] if len(y_vals) > 0 else 1.0
 B0 = 0.1
@@ -79,13 +79,13 @@ print(f"A = {A_fit:.4e} ± {perr[0]:.4e}")
 print(f"B = {B_fit:.4e} ± {perr[1]:.4e}")
 
 # --------------------------
-# Curva ajustada
+# Fitted curve
 # --------------------------
 x_fit = np.linspace(min(x_vals), max(x_vals), 200)
 y_fit = exp_func(x_fit, *popt)
 
 # --------------------------
-# Graficar con barras de error
+# Plot with error bars
 # --------------------------
 plt.figure(figsize=(7, 5))
 plt.errorbar(x_vals, y_vals, yerr=y_errs, fmt='o', label='Data', markersize=6, capsize=3)
