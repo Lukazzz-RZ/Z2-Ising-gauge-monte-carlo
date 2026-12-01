@@ -44,22 +44,31 @@ int main(int argc, char **argv) {
 
     char filename[256];
     char filename2[256];
-    char filename3[256];
+    char config_filename[256];
     sprintf(filename, "Results/Comprobaciones/LoopsRed%d_beta%.2f.txt", L, beta);
     sprintf(filename2, "Results/Comprobaciones/Energia%d_beta%.2f.txt", L, beta);
-    sprintf(filename3, "Results/Comprobaciones/TermalizacionRed%d_beta%.2f.txt", L, beta);
 
+    snprintf(config_filename, sizeof(config_filename), "Results/Comprobaciones/WilsonConfigs%d_beta%.2f.txt", L, beta);
+    FILE* config_out = fopen(config_filename, "w");
     FILE* fout = fopen(filename, "w");
     FILE* fout2 = fopen(filename2, "w");
-    if (!fout || !fout2) {
+    if (!fout || !fout2 || !config_out) {
+        if (fout) fclose(fout);
+        if (fout2) fclose(fout2);
+        if (config_out) fclose(config_out);
+        free(loop_values); free(loop_values_square); free(global_sum); free(global_sum_square);
         fprintf(stderr, "Error al abrir archivos de salida.\n");
         return EXIT_FAILURE;
     }
 
-    fprintf(fout, "# Loops de Wilson promedio\n# L = %d, beta = %.3f, n_configs = %d\n# loop_size\t<W(loop)>\n",
+    fprintf(fout, "# Loops de Wilson promedio\n# L = %d, beta = %.3f, n_configs = %d\n# loop_size\t<W(loop)>\tnaive_spatial_SE\n",
         L, beta, n_configs);
     fprintf(fout2, "# Energia de configuraciones medidas\n# L = %d, beta = %.3f, n_configs = %d\n# E\t<E>\n",
         L, beta, n_configs);
+
+    fprintf(config_out, "# One row per measured configuration; spatially averaged Wilson loops\n# L = %d, beta = %.15g\n# columns: config", L, beta);
+    for (int i=loop_min; i<=loop_max; ++i) fprintf(config_out, " W%d", i);
+    fputc('\n', config_out);
 
     ////// TERMALIZACIÓN //////
     printf("\nCOMENZANDO TERMALIZADO: \n\n");
@@ -92,6 +101,7 @@ int main(int argc, char **argv) {
 
         // ALGUNOS LOOPS DE UNA CONFIGURACION (AL AZAR XD)
 		int loops_per_config = L*L;
+        long config_sum[10] = {0}; /* loop_max = 10 */
         for (int i = 0; i < loops_per_config; i++) {
             int n_x = (int)(L * N_Rand());
             int n_y = (int)(L * N_Rand());
@@ -102,11 +112,17 @@ int main(int argc, char **argv) {
                 loop_values_square[i] = loop_values[i] * loop_values[i];
             }
             for (int i = 0; i < n_loop_sizes; i++) {
+                config_sum[i] += loop_values[i];
                 global_sum[i] += loop_values[i];
                 global_sum_square[i] += loop_values_square[i];
             }
 			N++;
         }
+
+        fprintf(config_out, "%d", config);
+        for (int i=0; i<n_loop_sizes; ++i)
+            fprintf(config_out, " %.15g", (double)config_sum[i]/loops_per_config);
+        fputc('\n', config_out);
 
 		// TODOS LOS LOOPS DE UNA CONFIGURACION
      /*   for (int x = 0; x < L; x += 1) {
@@ -139,6 +155,7 @@ int main(int argc, char **argv) {
 
     fclose(fout);
     fclose(fout2);
+    if (fclose(config_out) != 0) { fprintf(stderr, "Error writing configuration data\n"); return EXIT_FAILURE; }
     free(loop_values);
     free(global_sum);
     free(loop_values_square);

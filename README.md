@@ -58,10 +58,17 @@ python analysis/plot_thermalization.py path/to/thermalization_data.txt --output 
 
 The fit compares both laws on the same loop sizes, uses the input uncertainties as diagonal weights and writes a JSON report plus a plot. Use `--min-size` and `--max-size` to define a fit window. Zero-error rows are excluded and reported. The fit does not assume the observations are positive, and the plot uses a linear axis. The legacy scripts remain available.
 
-Input errors from the present C driver are naive rather than configuration-blocked; the fitted uncertainties and chi-square are illustrative until correlated uncertainties are supplied. Raw historical data are not bundled.
+The simulation also writes `WilsonConfigs*.txt`, one row per measured configuration, with spatially averaged Wilson loops. Estimate correlated uncertainties using contiguous blocks:
+
+```bash
+python analysis/block_wilson.py path/to/WilsonConfigs.txt --block-size 16 --output blocked
+python analysis/fit_wilson.py blocked/wilson_blocked.txt --output fits
+```
+
+The first command saves blocked means, standard errors, full cross-loop covariance and a blocking diagnostic. Choose the block size from error stabilization and retain enough blocks. The second command currently uses only diagonal errors; full correlated fitting requires a well-conditioned covariance estimate. The legacy `LoopsRed*.txt` errors remain naive and are retained for comparison. Raw historical data are not bundled.
 
 ## Validation priorities
 
-Before using this snapshot for new quantitative results, validate statistical uncertainties using configuration-level blocking. The current output's naive standard errors are not autocorrelation-corrected. The variance from overlapping spatial loops should not be treated as independent of temporal fluctuations without justification.
+Validate equilibration and block-size stability before using the new configuration-level covariance for quantitative inference. Overlapping spatial loops are averaged within each configuration, and temporal correlations are addressed by blocking; neither the quick run nor the automated tests establish physical convergence.
 
 [Technical notes](docs/technical_notes.md) · [Source code](src/)
