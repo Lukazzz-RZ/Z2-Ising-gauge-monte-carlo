@@ -74,3 +74,7 @@ The first command saves blocked means, standard errors, full cross-loop covarian
 Production inference uses equilibrated configurations and a stable block-size range. Averaging Wilson loops within each configuration accounts for shared spatial samples; contiguous blocks estimate temporal and cross-observable correlations. The technical notes preserve the historical numerical study.
 
 [Technical notes](docs/technical_notes.md) · [Source code](src/)
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for software citation metadata.
