@@ -25,7 +25,7 @@ wloop_vals = []
 wloop_sigma = []
 
 if not os.path.exists(input_file):
-    raise FileNotFoundError(f"No se encontró el fichero: {input_file}")
+    raise FileNotFoundError(f"File not found: {input_file}")
 
 with open(input_file, 'r') as f:
     for line in f:
@@ -46,7 +46,7 @@ with open(input_file, 'r') as f:
             continue
 
 if not n_vals:
-    raise ValueError("No se han leído datos del fichero.")
+    raise ValueError("Input file contains no data.")
 
 # --------------------------
 # Transform x-axis (area law: n^2)

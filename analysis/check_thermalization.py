@@ -27,7 +27,7 @@ except Exception as e:
     exit()
 
 # Separate columns
-attempts = data[:, 0] / 1e6  # Dividir entre 1e6 para que se vea en millones
+attempts = data[:, 0] / 1e6  # Express the step count in millions
 dE_avg = data[:, 2]
 
 # Filter valid values

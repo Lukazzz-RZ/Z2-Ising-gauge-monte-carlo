@@ -90,7 +90,7 @@ void termalize(double cond, int term_steps, int saveMat) {
         return;
     }
 
-	// INICIO DE LA THERMALIZATION
+	// BEGIN THERMALIZATION
 	int E0 = H();   // Initial energy
     double avg_dE = cond + 1;
     int attempt = 0;
@@ -102,7 +102,7 @@ void termalize(double cond, int term_steps, int saveMat) {
     double last_dE[N_BLOCKS] = { 0 };
     int idx = 0;
 
-	// BUCLE DE THERMALIZATION (HASTA CONVERGENCIA)
+	// THERMALIZATION LOOP (UNTIL CONVERGENCE)
     while (fabs(avg_dE) > cond && attempt < MAX_TERM_ATTP) {
         int dE_total = 0;
 
