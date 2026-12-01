@@ -10,12 +10,14 @@ This computational physics project implements Metropolis updates on a periodic c
 
 | Confined regime (β = 0.72) | Deconfined regime (β = 0.80) |
 | --- | --- |
-| ![Area-law fit](figures/area_law_beta072.png) | ![Perimeter-law fit](figures/perimeter_law_beta080.png) |
+| ![Area-law fit](figures/area_law_beta072_en.svg) | ![Perimeter-law fit](figures/perimeter_law_beta080_en.svg) |
 | Area-law comparison | Perimeter-law comparison |
 
-The figures document the original numerical study. They are illustrative historical results, not automatically reproduced by the current source snapshot.
+The figures document the original numerical study. English annotation editions preserve the historical plotted data; the unmodified PNGs remain in [`figures/`](figures/). They are illustrative historical results, not automatically reproduced by the current source snapshot.
 
-## Model and methods
+## Physics and methods
+
+For link variables $U_\ell\in\{-1,1\}$, the dimensionless gauge action is $S=-\beta\sum_p\prod_{\ell\in p}U_\ell$. Square Wilson loops probe area-law decay in the confined regime and perimeter-law behaviour in the deconfined regime.
 
 The link variables take values in ℤ₂, and the action is constructed from products of links around elementary plaquettes. The study considers:
 
@@ -23,7 +25,7 @@ The link variables take values in ℤ₂, and the action is constructed from pro
 - Wilson loops in the three lattice planes and area/perimeter-law fits.
 - Thermalization diagnostics, autocorrelation-aware jackknife blocking and a variance-reduced observable.
 
-![Jackknife blocking comparison at beta 0.80](figures/jackknife_beta080_sequential_sweep0.png)
+![Jackknife blocking comparison at beta 0.80](figures/jackknife_beta080_sequential_sweep0_en.svg)
 
 For derivations, additional figures and the original numerical methodology, see [technical notes](docs/technical_notes.md).
 
@@ -56,7 +58,7 @@ python analysis/fit_wilson.py path/to/wilson_loop_data.txt --output fits
 python analysis/plot_thermalization.py path/to/thermalization_data.txt --output thermalization.png
 ```
 
-The fit compares both laws on the same loop sizes, uses the input uncertainties as diagonal weights and writes a JSON report plus a plot. Use `--min-size` and `--max-size` to define a fit window. Zero-error rows are excluded and reported. The fit does not assume the observations are positive, and the plot uses a linear axis. The legacy scripts remain available.
+The fit compares both laws on the same loop sizes, uses diagonal uncertainties by default and writes a JSON report plus a plot. Use `--min-size` and `--max-size` to define a fit window. Zero-error rows are excluded and reported. The fit does not assume the observations are positive, and the plot uses a linear axis. The legacy scripts remain available.
 
 The simulation also writes `WilsonConfigs*.txt`, one row per measured configuration, with spatially averaged Wilson loops. Estimate correlated uncertainties using contiguous blocks:
 
