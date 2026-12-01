@@ -18,7 +18,7 @@ if len(sys.argv) > 1:
 else:
     input_file = "Results/Comprobaciones/LoopsRed24_beta0.72.txt"
 
-print(f"Usando archivo: {input_file}")
+print(f"Using file: {input_file}")
 n_vals = []
 wloop_vals = []
 
@@ -63,7 +63,7 @@ popt, pcov = popt, pcov = curve_fit(
 A_fit, B_fit = popt
 perr = np.sqrt(np.diag(pcov))
 
-print("\nAjuste exponencial (ley de perimetro): W(n) = A * exp(-B * 4n)")
+print("\nExponential fit (perimeter law): W(n) = A * exp(-B * 4n)")
 print(f"A = {A_fit:.4e} ± {perr[0]:.4e}")
 print(f"B = {B_fit:.4e} ± {perr[1]:.4e}")
 
@@ -77,12 +77,12 @@ y_fit = exp_func(x_fit, *popt)
 # Graficar
 # --------------------------
 plt.figure(figsize=(7, 5))
-plt.plot(x_vals, y_vals, 'o', label='Datos', markersize=8)
-plt.plot(x_fit, y_fit, '-', label=f"Ajuste: $A e^{{-B 4n}}$\nA={A_fit:.2e}, B={B_fit:.2e}")
+plt.plot(x_vals, y_vals, 'o', label='Data', markersize=8)
+plt.plot(x_fit, y_fit, '-', label=f"Fit: $A e^{{-B 4n}}$\nA={A_fit:.2e}, B={B_fit:.2e}")
 plt.xlabel(r'$4n$')
 plt.ylabel(r'$\langle W(\text{loop}) \rangle$')
 plt.yscale("log")
-plt.title('Loops de Wilson promediados con ajuste exponencial (ley de perimetro)')
+plt.title('Mean Wilson loops (perimeter law)')
 plt.grid(True)
 plt.legend()
 plt.tight_layout()

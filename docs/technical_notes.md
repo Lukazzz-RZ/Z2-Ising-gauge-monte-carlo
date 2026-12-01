@@ -363,7 +363,7 @@ This is a consequence of the central limit theorem, since the total energy is a 
 
 The simulation verifies that the random initialization reproduces the expected distribution.
 
-![Hot start energy distribution](../figures/hot_start_energy_distribution.png)
+![Hot start energy distribution](../figures/hot_start_energy_distribution_en.svg)
 
 ---
 
@@ -373,15 +373,15 @@ The thermalization process is checked by monitoring the average energy change an
 
 At `beta = 0.72`, the system reaches equilibrium after a relatively short transient.
 
-![Thermalization delta energy beta 0.72](../figures/thermalization_delta_energy_beta072.png)
+![Thermalization delta energy beta 0.72](../figures/thermalization_delta_energy_beta072_en.svg)
 
 The convergence of ordered and disordered configurations confirms that the system reaches a common equilibrium state.
 
-![Thermalization convergence beta 0.72](../figures/thermalization_convergence_beta072.png)
+![Thermalization convergence beta 0.72](../figures/thermalization_convergence_beta072_en.svg)
 
 At `beta = 0.80`, closer to the weak/deconfined regime, thermalization requires more Monte Carlo steps.
 
-![Thermalization convergence beta 0.80](../figures/thermalization_convergence_beta080.png)
+![Thermalization convergence beta 0.80](../figures/thermalization_convergence_beta080_en.svg)
 
 ---
 
@@ -391,11 +391,11 @@ The Jackknife analysis is used to determine suitable block sizes and compare upd
 
 For `beta = 0.80`, sequential Metropolis sweeps without overrelaxation show a clearer stabilization of the Jackknife error.
 
-![Jackknife beta 0.80](../figures/jackknife_beta080_sequential_sweep0.png)
+![Jackknife beta 0.80](../figures/jackknife_beta080_sequential_sweep0_en.svg)
 
 For `beta = 0.72`, the confined phase produces rapidly decaying Wilson loops and higher relative noise for large loops.
 
-![Jackknife beta 0.72](../figures/jackknife_beta072_sequential_sweep0.png)
+![Jackknife beta 0.72](../figures/jackknife_beta072_sequential_sweep0_en.svg)
 
 The final measurement setup uses sequential sweeps with a block size chosen from the observed Jackknife stabilization.
 
@@ -417,7 +417,7 @@ The area law is studied at:
 beta = 0.72
 ```
 
-![Area law beta 0.72](../figures/area_law_beta072.png)
+![Area law beta 0.72](../figures/area_law_beta072_en.svg)
 
 This behavior is characteristic of the confined phase, where large Wilson loops decay rapidly with the enclosed area.
 
@@ -439,7 +439,7 @@ The perimeter law is studied at:
 beta = 0.80
 ```
 
-![Perimeter law beta 0.80](../figures/perimeter_law_beta080.png)
+![Perimeter law beta 0.80](../figures/perimeter_law_beta080_en.svg)
 
 Compared with the confined phase, the Wilson loop expectation values decay more slowly.
 
@@ -453,11 +453,11 @@ The idea is to reduce fluctuations by replacing selected links with their condit
 
 This produces smaller statistical errors, especially for large Wilson loops.
 
-![Improved observable variance](../figures/improved_observable_variance.png)
+![Improved observable variance](../figures/improved_observable_variance_en.svg)
 
 The improved observable is also tested in the area-law regime.
 
-![Improved area law beta 0.72](../figures/improved_area_law_beta072.png)
+![Improved area law beta 0.72](../figures/improved_area_law_beta072_en.svg)
 
 This shows how analytical insight into local link distributions can be used to improve Monte Carlo measurements.
 

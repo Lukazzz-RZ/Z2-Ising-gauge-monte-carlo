@@ -18,7 +18,7 @@ if len(sys.argv) > 1:
 else:
     input_file = "Comprobaciones/LoopsRed24_beta0.72.txt"
 
-print(f"Usando archivo: {input_file}")
+print(f"Using file: {input_file}")
 
 n_vals = []
 wloop_vals = []
@@ -74,7 +74,7 @@ popt, pcov = curve_fit(
 A_fit, B_fit = popt
 perr = np.sqrt(np.diag(pcov))
 
-print("\nAjuste exponencial (ley de área): W(n) = A * exp(-B * n²)")
+print("\nExponential fit (area law): W(n) = A * exp(-B * n²)")
 print(f"A = {A_fit:.4e} ± {perr[0]:.4e}")
 print(f"B = {B_fit:.4e} ± {perr[1]:.4e}")
 
@@ -88,11 +88,11 @@ y_fit = exp_func(x_fit, *popt)
 # Graficar con barras de error
 # --------------------------
 plt.figure(figsize=(7, 5))
-plt.errorbar(x_vals, y_vals, yerr=y_errs, fmt='o', label='Datos', markersize=6, capsize=3)
-plt.plot(x_fit, y_fit, '-', label=f"Ajuste: $A e^{{-B n^2}}$\nA={A_fit:.2e}±{perr[0]:.1e}, B={B_fit:.2e}±{perr[1]:.1e}")
+plt.errorbar(x_vals, y_vals, yerr=y_errs, fmt='o', label='Data', markersize=6, capsize=3)
+plt.plot(x_fit, y_fit, '-', label=f"Fit: $A e^{{-B n^2}}$\nA={A_fit:.2e}±{perr[0]:.1e}, B={B_fit:.2e}±{perr[1]:.1e}")
 plt.xlabel(r'$n^2$')
 plt.ylabel(r'$\langle W(\text{loop}) \rangle$')
-plt.title('Loops de Wilson promediados (ley de área con errores)')
+plt.title('Mean Wilson loops (area law with uncertainties)')
 plt.grid(True)
 plt.yscale("log")
 plt.legend()
